@@ -134,6 +134,9 @@ public static class Calculator
     static double Kok(double a, double b)
     {
         if (b == 0) throw new InvalidOperationException("0. dereceden kök tanımsızdır.");
+        // Negatif sayının tek dereceden kökü reeldir: kök(-8, 3) = -2. Math.Pow bunu NaN verir.
+        if (a < 0 && b == Math.Floor(b) && Math.Abs(b) % 2 == 1)
+            return -Math.Pow(-a, 1 / b);
         return Math.Pow(a, 1 / b);
     }
 
@@ -210,6 +213,8 @@ public static class Calculator
     static double AsalMi(double a)
     {
         var n = (long)Tam(a, "Asallık");
+        if (n > 1_000_000_000_000)
+            throw new InvalidOperationException("Asallık testi için en fazla 1.000.000.000.000 girin.");
         if (n < 2) return 0;
         for (long i = 2; i * i <= n; i++)
         {

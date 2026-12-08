@@ -482,3 +482,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Backups
+*.bak
+*.bak2
+
+# Not aracının yazdığı yerel dosya
+notlar.txt
